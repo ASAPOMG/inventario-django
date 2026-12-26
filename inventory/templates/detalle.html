@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Producto{% endblock %}
+{% block content %}
+<section class="card small">
+<p class="tag">{{ p.categoria }}</p><h1>{{ p.nombre }}</h1>
+<p>{{ p.descripcion }}</p>
+<p>Código de barras · {{ p.codigo_barras|default:"Sin código" }}</p>
+<p>Precio unitario · ${{ p.precio|floatformat:"2g" }}</p>
+<p>Disponibles · {{ p.cantidad }} &nbsp; Mínimo · {{ p.stock_minimo }}</p>
+{% if request.gerente %}{% include "actions.html" with item=p tipo="productos" %}{% endif %}
+<a href="{% url 'index' %}">Volver a existencias</a></section>
+{% endblock %}

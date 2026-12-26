@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<section class="card small"><h1>{{ titulo }}</h1>
+{% if es_movimiento %}<p>Una compra suma unidades. Una venta las descuenta. Se aplica el precio del catálogo al guardar.</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}
+{% if es_movimiento %}<button type="button" class="outline" id="scan" hidden>Usar cámara</button>
+<video hidden playsinline muted></video><p role="status" id="msg"></p>{% endif %}
+<div class="actions"><button>{% if es_movimiento %}Confirmar movimiento{% else %}Guardar{% endif %}</button><a href="{% url 'index' %}">Cancelar</a></div></form></section>
+{% endblock %}

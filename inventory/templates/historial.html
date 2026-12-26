@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Movimientos{% endblock %}
+{% block content %}
+<div class="row"><h1>Movimientos</h1><a class="btn" href="{% url 'movimiento' %}">Nuevo movimiento</a></div>
+<section class="card">
+<form class="filters">
+<input type="search" name="q" placeholder="Buscar producto" aria-label="Buscar producto" value="{{ request.GET.q }}">
+<select name="tipo" aria-label="Tipo"><option value="">Compras y ventas</option><option value="compra" {% if request.GET.tipo == "compra" %}selected{% endif %}>Compras</option><option value="venta" {% if request.GET.tipo == "venta" %}selected{% endif %}>Ventas</option></select>
+<button class="outline">Filtrar</button><a href="{% url 'pdf_historial' %}{% querystring page=None %}">Descargar PDF ↓</a></form>
+{% if page_obj %}<div class="table"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Unidades</th><th>Importe</th><th>Operador</th></tr></thead>
+<tbody>{% for m in page_obj %}
+<tr><td>{{ m.fecha|date:"d/m/Y H:i" }}</td><td>{{ m.producto }}</td><td>{{ m.get_tipo_display }}</td><td>{{ m.cantidad }}</td><td>${{ m.importe|floatformat:"2g" }}</td><td>{{ m.operador }}</td></tr>
+{% endfor %}</tbody></table></div>{% include "pager.html" %}
+{% else %}<p class="empty">No hay movimientos para mostrar.</p>{% endif %}</section>
+{% endblock %}

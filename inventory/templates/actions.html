@@ -1,0 +1,2 @@
+<div class="actions"><a href="{% url 'editar' tipo item.pk %}">Editar</a>
+<form method="post" class="delete" action="{% url 'eliminar' tipo item.pk %}">{% csrf_token %}<button class="danger">Eliminar</button></form></div>

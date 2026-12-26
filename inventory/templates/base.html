@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Inventario{% endblock %} · Existencias</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script defer src="{% static 'app.js' %}"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="{% url 'index' %}"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 2 29 9v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v6"/></svg>Inventario</a>
+{% if user.is_authenticated %}
+<nav>
+<a href="{% url 'index' %}">Productos</a>
+<a href="{% url 'historial' %}">Movimientos</a>
+<a href="{% url 'catalogo' 'categorias' %}">Categorías</a>
+<a href="{% url 'catalogo' 'proveedores' %}">Proveedores</a>
+{% if user.is_superuser %}<a href="{% url 'admin:index' %}">Usuarios</a>{% endif %}
+</nav>
+<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="out">Salir</button></form>
+{% endif %}
+</div></header>
+<main class="wrap">
+{% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body></html>

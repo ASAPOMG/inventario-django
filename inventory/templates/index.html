@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row"><div><p class="tag">Almacén</p><h1>Existencias</h1></div>
+<div class="actions">
+{% if request.gerente and categorias %}<a class="btn outline" href="{% url 'nuevo' 'productos' %}">+ Producto</a>{% endif %}
+{% if categorias %}<a class="btn" href="{% url 'movimiento' %}">Registrar movimiento</a>{% endif %}
+</div></div>
+<div class="stats">
+<div>Productos<strong>{{ page_obj.paginator.count }}</strong></div>
+<div>Valor del inventario<strong>${{ valor|floatformat:"2g" }}</strong></div>
+<div class="amber">Bajo el mínimo<strong>{{ bajos }}</strong></div>
+</div>
+<section class="card">
+<div class="row"><h2>Catálogo</h2><a href="{% url 'pdf' %}{% querystring page=None %}">Descargar PDF ↓</a></div>
+<form class="filters">
+<input type="search" name="q" placeholder="Nombre o código de barras" aria-label="Buscar producto" value="{{ request.GET.q }}">
+<select name="minimo" aria-label="Disponibilidad"><option value="">Todas las existencias</option><option value="1" {% if request.GET.minimo == '1' %}selected{% endif %}>Bajo el mínimo</option></select>
+<button class="outline">Filtrar</button>
+{% if request.GET.q or request.GET.minimo %}<a href="{% url 'index' %}">Limpiar</a>{% endif %}
+</form>
+{% if page_obj %}
+<div class="table"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Mínimo</th><th>Disponibles</th></tr></thead>
+<tbody>{% for p in page_obj %}<tr><td><a href="{% url 'detalle' p.pk %}">{{ p.nombre }}</a><small>{{ p.codigo_barras|default:"" }}</small></td><td>{{ p.categoria }}</td><td>${{ p.precio|floatformat:"2g" }}</td><td>{{ p.stock_minimo }}</td>
+<td><span class="pill {% if p.cantidad < p.stock_minimo %}warn{% endif %}">{{ p.cantidad }}{% if p.cantidad < p.stock_minimo %} · Reponer{% endif %}</span></td></tr>{% endfor %}</tbody></table></div>
+{% include "pager.html" %}
+{% else %}
+<div class="empty">
+{% if request.GET.q or request.GET.minimo %}<h2>Sin coincidencias</h2><p>Prueba con otro nombre o cambia el filtro.</p>
+{% elif not request.gerente %}<h2>Aún no hay productos</h2><p>Un gerente puede registrar el primer producto.</p>
+{% elif not categorias %}<h2>Empieza por una categoría</h2><p>Después podrás agregar productos y registrar compras y ventas.</p><a class="btn" href="{% url 'nuevo' 'categorias' %}">Crear primera categoría</a>
+{% else %}<h2>Tu catálogo está listo</h2><p>Registra las existencias iniciales de tu primer artículo.</p><a class="btn" href="{% url 'nuevo' 'productos' %}">Agregar producto</a>{% endif %}
+</div>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Catálogos{% endblock %}
+{% block content %}
+<div class="row"><h1>{% if tipo == "categorias" %}Categorías{% else %}Proveedores{% endif %}</h1>
+{% if request.gerente %}<div class="actions">{% if tipo == 'categorias' and datos %}<a class="btn outline" href="{% url 'nuevo' 'productos' %}">Agregar producto</a>{% endif %}<a class="btn" href="{% url 'nuevo' tipo %}">Agregar</a></div>{% endif %}</div>
+<section class="card">{% for item in datos %}
+<div class="row line"><div><strong>{{ item.nombre }}</strong>{% if tipo == "proveedores" %}<small>{{ item.telefono }} · {{ item.email }} · {{ item.direccion }}</small>{% endif %}</div>
+{% if request.gerente %}{% include "actions.html" %}{% endif %}</div>
+{% empty %}<p class="empty">Aún no hay registros.</p>{% endfor %}</section>
+{% endblock %}
